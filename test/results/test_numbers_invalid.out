@@ -1,0 +1,38 @@
+Tokens from file: test/test_numbers_invalid.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     ERROR                 'number with prefix requires at least one digit: 0x'
+2     0     ERROR                 'number with prefix requires at least one digit: 0b'
+3     0     ERROR                 'number with prefix requires at least one digit: 0o'
+4     2     ERROR                 'invalid separator placement: 0x_'
+5     2     ERROR                 'invalid separator placement: 0x__1'
+6     2     ERROR                 'invalid separator placement: 0x_1'
+7     3     ERROR                 'invalid separator placement: 0x1_'
+8     3     ERROR                 'consecutive separators: 0x1__1'
+9     2     ERROR                 'invalid separator placement: 0b_'
+10    2     ERROR                 'invalid separator placement: 0b_0'
+11    3     ERROR                 'invalid separator placement: 0b0_'
+12    3     ERROR                 'consecutive separators: 0b0__0'
+13    2     ERROR                 'invalid separator placement: 0o_'
+14    2     ERROR                 'invalid separator placement: 0o_0'
+15    3     ERROR                 'invalid separator placement: 0o0_'
+16    3     ERROR                 'consecutive separators: 0o0__0'
+17    1     ERROR                 'invalid separator placement: 5_'
+18    1     ERROR                 'consecutive separators: 5__5'
+19    3     ERROR                 'invalid separator placement: 5_1_'
+20    1     ERROR                 'separator must be between digits: 5_e2'
+21    2     ERROR                 'separator must be between digits: 5e_2'
+22    3     ERROR                 'invalid separator placement: 5e2_'
+23    1     ERROR                 'exponent must have digit after: 5e'
+24    1     ERROR                 'exponent must have digit after: 5e+'
+25    1     ERROR                 'exponent must have digit after: 5e-'
+26    2     ERROR                 'separator must be between digits: 5._5'
+27    3     ERROR                 'dot after exponent: 5e2.5'
+28    3     ERROR                 'multiple dots in number: 1.2.3'
+29    0     ERROR                 'invalid digit after prefix: 0b12'
+30    0     ERROR                 'invalid digit after prefix: 0o8'
+31    3     ERROR                 'multiple dots in number: 1.2.3.4.5'
+32    2     ERROR                 'separator must be between digits: 5._5._5'
+----------------------------------------------------------------------
+Total tokens: 32

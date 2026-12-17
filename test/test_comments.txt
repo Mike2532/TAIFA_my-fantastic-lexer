@@ -1,0 +1,12 @@
+// single line
+//another
+// with "quotes"
+// with /* nested marker */
+/* single line block */
+/* spanning
+   multiple
+   lines */
+foo /* inline */ bar
+foo // trailing
+/* unclosed
+   still inside

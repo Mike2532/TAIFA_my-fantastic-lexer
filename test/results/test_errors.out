@@ -1,0 +1,33 @@
+Tokens from file: test/test_errors.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     ERROR                 '@'
+2     0     ERROR                 '#'
+3     0     ERROR                 '$'
+4     0     ERROR                 '?'
+5     0     ERROR                 '`'
+6     0     ERROR                 '''
+7     0     IDENTIFIER            'foo'
+7     3     ERROR                 '@'
+7     4     IDENTIFIER            'bar'
+8     0     INTEGER               '123'
+8     3     ERROR                 '@'
+8     4     INTEGER               '456'
+9     0     ERROR                 '`'
+9     1     IDENTIFIER            'backtick'
+9     9     ERROR                 '`'
+10    0     ERROR                 '''
+10    1     IDENTIFIER            'quoted'
+10    7     ERROR                 '''
+11    0     ERROR                 'unterminated string: "unterminated'
+12    0     ERROR                 '\'
+12    1     IDENTIFIER            'backslash'
+13    0     ERROR                 '@'
+13    1     ERROR                 '#'
+13    2     ERROR                 '$'
+14    0     ERROR                 '@'
+14    1     IDENTIFIER            'abc'
+14    4     ERROR                 '@'
+----------------------------------------------------------------------
+Total tokens: 27

@@ -1,0 +1,17 @@
+Tokens from file: test/test_strings.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     STRING                '"hello"'
+2     0     STRING                '""'
+3     0     STRING                '"hello world"'
+4     0     STRING                '"hello\"world"'
+5     0     STRING                '"hello\\world"'
+6     0     STRING                '"a\"b\"c"'
+7     0     STRING                '"\\\\"'
+8     0     STRING                '"tab\there"'
+9     0     STRING                '"with // inside"'
+10    0     STRING                '"with /* and */ inside"'
+11    0     ERROR                 'unterminated string: "unterminated'
+----------------------------------------------------------------------
+Total tokens: 11

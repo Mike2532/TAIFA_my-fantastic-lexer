@@ -1,0 +1,24 @@
+import "fmt"
+
+fn main() {
+    var x int = 42
+    var y float = 3.14
+    const PI = 3.14159
+    var name string = "hello, world"
+    var flag bool = true
+
+    if x > 0 && y < 10.0 {
+        x = x + 1
+    }
+
+    // Single line comment
+    for i in range(0, 10) {
+        print(i)
+    }
+
+    /*
+     * Multi-line comment
+     * spanning lines
+     */
+    return
+}

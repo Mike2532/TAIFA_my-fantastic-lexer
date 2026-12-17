@@ -1,0 +1,32 @@
+Tokens from file: test/test_trash_spaces_in_numbers.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     INTEGER               '1'
+1     2     INTEGER               '2'
+1     4     INTEGER               '3'
+2     0     INTEGER               '1'
+2     2     INTEGER               '000'
+2     6     INTEGER               '000'
+3     0     INTEGER               '3'
+3     2     DOT                   '.'
+3     4     INTEGER               '14'
+4     0     INTEGER               '1'
+4     2     DOT                   '.'
+4     4     INTEGER               '5'
+4     6     IDENTIFIER            'e'
+4     8     INTEGER               '2'
+5     0     INTEGER               '0'
+5     2     IDENTIFIER            'x'
+5     4     INTEGER               '1'
+5     6     IDENTIFIER            'f'
+6     0     INTEGER               '0'
+6     2     IDENTIFIER            'b'
+6     4     INTEGER               '1'
+6     6     INTEGER               '0'
+7     0     STRING                '"h e l l o"'
+8     0     INTEGER               '0'
+8     2     DOT                   '.'
+8     4     INTEGER               '5'
+----------------------------------------------------------------------
+Total tokens: 26

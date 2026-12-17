@@ -1,0 +1,14 @@
+/*comment*/x/*comment*/=/*comment*/1/*comment*/;
+var/*c*/x/*c*/=/*c*/1/*c*/;
+// comment
+//comment
+//   comment with spaces
+var x=1;// trailing
+/*a*//*b*//*c*/
+/*/*/*/*/*/*/
+/*/*/*not closed*/
+//unterminated /* multiline opener in single-line comment
+foo(1/*,*/2/*,*/3);
+/* unclosed at EOF
+   this should be swallowed
+   fn main() {}

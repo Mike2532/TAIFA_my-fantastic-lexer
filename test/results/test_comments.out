@@ -1,0 +1,22 @@
+Tokens from file: test/test_comments.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     SINGLELINECOMMENT     '// single line'
+2     0     SINGLELINECOMMENT     '//another'
+3     0     SINGLELINECOMMENT     '// with "quotes"'
+4     0     SINGLELINECOMMENT     '// with /* nested marker */'
+5     0     OPENMULTILINECOMMENT  '/*'
+5     21    CLOSEMULTILINECOMMENT '*/'
+6     0     OPENMULTILINECOMMENT  '/*'
+8     9     CLOSEMULTILINECOMMENT '*/'
+9     0     IDENTIFIER            'foo'
+9     4     OPENMULTILINECOMMENT  '/*'
+9     14    CLOSEMULTILINECOMMENT '*/'
+9     17    IDENTIFIER            'bar'
+10    0     IDENTIFIER            'foo'
+10    4     SINGLELINECOMMENT     '// trailing'
+11    0     OPENMULTILINECOMMENT  '/*'
+11    0     ERROR                 'unterminated multiline comment'
+----------------------------------------------------------------------
+Total tokens: 16

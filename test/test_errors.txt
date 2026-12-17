@@ -1,0 +1,14 @@
+@
+#
+$
+?
+`
+'
+foo@bar
+123@456
+`backtick`
+'quoted'
+"unterminated
+\backslash
+@#$
+@abc@

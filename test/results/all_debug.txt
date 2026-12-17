@@ -1,0 +1,1744 @@
+========================================================================
+ LEXER DEBUG DUMP
+========================================================================
+ Generated:  2026-12-18 01:13:20
+ Working dir: /Users/misaculkov/CLionProjects/TAIFA_my-fantastic-lexer
+ Filters:    <none>
+========================================================================
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_comments.txt                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+// single line
+//another
+// with "quotes"
+// with /* nested marker */
+/* single line block */
+/* spanning
+   multiple
+   lines */
+foo /* inline */ bar
+foo // trailing
+/* unclosed
+   still inside
+── PARSED (test/results/test_comments.out) ─────────────────────────────
+Tokens from file: test/test_comments.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     SINGLELINECOMMENT     '// single line'
+2     0     SINGLELINECOMMENT     '//another'
+3     0     SINGLELINECOMMENT     '// with "quotes"'
+4     0     SINGLELINECOMMENT     '// with /* nested marker */'
+5     0     OPENMULTILINECOMMENT  '/*'
+5     21    CLOSEMULTILINECOMMENT '*/'
+6     0     OPENMULTILINECOMMENT  '/*'
+8     9     CLOSEMULTILINECOMMENT '*/'
+9     0     IDENTIFIER            'foo'
+9     4     OPENMULTILINECOMMENT  '/*'
+9     14    CLOSEMULTILINECOMMENT '*/'
+9     17    IDENTIFIER            'bar'
+10    0     IDENTIFIER            'foo'
+10    4     SINGLELINECOMMENT     '// trailing'
+11    0     OPENMULTILINECOMMENT  '/*'
+11    0     ERROR                 'unterminated multiline comment'
+----------------------------------------------------------------------
+Total tokens: 16
+── END OF test_comments ────────────────────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_errors.txt                                                    ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+@
+#
+$
+?
+`
+'
+foo@bar
+123@456
+`backtick`
+'quoted'
+"unterminated
+\backslash
+@#$
+@abc@
+── PARSED (test/results/test_errors.out) ───────────────────────────────
+Tokens from file: test/test_errors.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     ERROR                 '@'
+2     0     ERROR                 '#'
+3     0     ERROR                 '$'
+4     0     ERROR                 '?'
+5     0     ERROR                 '`'
+6     0     ERROR                 '''
+7     0     IDENTIFIER            'foo'
+7     3     ERROR                 '@'
+7     4     IDENTIFIER            'bar'
+8     0     INTEGER               '123'
+8     3     ERROR                 '@'
+8     4     INTEGER               '456'
+9     0     ERROR                 '`'
+9     1     IDENTIFIER            'backtick'
+9     9     ERROR                 '`'
+10    0     ERROR                 '''
+10    1     IDENTIFIER            'quoted'
+10    7     ERROR                 '''
+11    0     ERROR                 'unterminated string: "unterminated'
+12    0     ERROR                 '\'
+12    1     IDENTIFIER            'backslash'
+13    0     ERROR                 '@'
+13    1     ERROR                 '#'
+13    2     ERROR                 '$'
+14    0     ERROR                 '@'
+14    1     IDENTIFIER            'abc'
+14    4     ERROR                 '@'
+----------------------------------------------------------------------
+Total tokens: 27
+── END OF test_errors ──────────────────────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_keywords_identifiers.txt                                      ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+if
+else
+switch
+case
+default
+for
+range
+break
+continue
+return
+import
+fn
+var
+const
+struct
+type
+interface
+int
+float
+string
+bool
+array
+map
+nil
+true
+false
+
+foo
+bar123
+_underscore
+_X
+x_
+__double
+IF
+IFx
+if_
+_break
+FooBar
+_0x5
+_5
+0x5_foo
+── PARSED (test/results/test_keywords_identifiers.out) ─────────────────
+Tokens from file: test/test_keywords_identifiers.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     KEYWORD               'if'
+2     0     KEYWORD               'else'
+3     0     KEYWORD               'switch'
+4     0     KEYWORD               'case'
+5     0     KEYWORD               'default'
+6     0     KEYWORD               'for'
+7     0     KEYWORD               'range'
+8     0     KEYWORD               'break'
+9     0     KEYWORD               'continue'
+10    0     KEYWORD               'return'
+11    0     KEYWORD               'import'
+12    0     KEYWORD               'fn'
+13    0     KEYWORD               'var'
+14    0     KEYWORD               'const'
+15    0     KEYWORD               'struct'
+16    0     KEYWORD               'type'
+17    0     KEYWORD               'interface'
+18    0     KEYWORD               'int'
+19    0     KEYWORD               'float'
+20    0     KEYWORD               'string'
+21    0     KEYWORD               'bool'
+22    0     KEYWORD               'array'
+23    0     KEYWORD               'map'
+24    0     KEYWORD               'nil'
+25    0     KEYWORD               'true'
+26    0     KEYWORD               'false'
+28    0     IDENTIFIER            'foo'
+29    0     IDENTIFIER            'bar123'
+30    0     IDENTIFIER            '_underscore'
+31    0     IDENTIFIER            '_X'
+32    0     IDENTIFIER            'x_'
+33    0     IDENTIFIER            '__double'
+34    0     IDENTIFIER            'IF'
+35    0     IDENTIFIER            'IFx'
+36    0     IDENTIFIER            'if_'
+37    0     IDENTIFIER            '_break'
+38    0     IDENTIFIER            'FooBar'
+39    0     IDENTIFIER            '_0x5'
+40    0     IDENTIFIER            '_5'
+41    0     HEXADECIMAL           '0x5_f'
+41    5     IDENTIFIER            'oo'
+----------------------------------------------------------------------
+Total tokens: 41
+── END OF test_keywords_identifiers ────────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_mixed_program.txt                                             ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+import "fmt"
+
+fn main() {
+    var x int = 42
+    var y float = 3.14
+    const PI = 3.14159
+    var name string = "hello, world"
+    var flag bool = true
+
+    if x > 0 && y < 10.0 {
+        x = x + 1
+    }
+
+    // Single line comment
+    for i in range(0, 10) {
+        print(i)
+    }
+
+    /*
+     * Multi-line comment
+     * spanning lines
+     */
+    return
+}
+── PARSED (test/results/test_mixed_program.out) ────────────────────────
+Tokens from file: test/test_mixed_program.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     KEYWORD               'import'
+1     7     STRING                '"fmt"'
+3     0     KEYWORD               'fn'
+3     3     IDENTIFIER            'main'
+3     7     OPENPARENTHESIS       '('
+3     8     CLOSEPARENTHESIS      ')'
+3     10    LEFTBRACE             '{'
+4     4     KEYWORD               'var'
+4     8     IDENTIFIER            'x'
+4     10    KEYWORD               'int'
+4     14    OPERATOR              '='
+4     16    INTEGER               '42'
+5     4     KEYWORD               'var'
+5     8     IDENTIFIER            'y'
+5     10    KEYWORD               'float'
+5     16    OPERATOR              '='
+5     18    FLOAT                 '3.14'
+6     4     KEYWORD               'const'
+6     10    IDENTIFIER            'PI'
+6     13    OPERATOR              '='
+6     15    FLOAT                 '3.14159'
+7     4     KEYWORD               'var'
+7     8     IDENTIFIER            'name'
+7     13    KEYWORD               'string'
+7     20    OPERATOR              '='
+7     22    STRING                '"hello, world"'
+8     4     KEYWORD               'var'
+8     8     IDENTIFIER            'flag'
+8     13    KEYWORD               'bool'
+8     18    OPERATOR              '='
+8     20    KEYWORD               'true'
+10    4     KEYWORD               'if'
+10    7     IDENTIFIER            'x'
+10    9     OPERATOR              '>'
+10    11    INTEGER               '0'
+10    13    OPERATOR              '&&'
+10    16    IDENTIFIER            'y'
+10    18    OPERATOR              '<'
+10    20    FLOAT                 '10.0'
+10    25    LEFTBRACE             '{'
+11    8     IDENTIFIER            'x'
+11    10    OPERATOR              '='
+11    12    IDENTIFIER            'x'
+11    14    PLUS                  '+'
+11    16    INTEGER               '1'
+12    4     RIGHTBRACE            '}'
+14    4     SINGLELINECOMMENT     '// Single line comment'
+15    4     KEYWORD               'for'
+15    8     IDENTIFIER            'i'
+15    10    IDENTIFIER            'in'
+15    13    KEYWORD               'range'
+15    18    OPENPARENTHESIS       '('
+15    19    INTEGER               '0'
+15    20    COMMA                 ','
+15    22    INTEGER               '10'
+15    24    CLOSEPARENTHESIS      ')'
+15    26    LEFTBRACE             '{'
+16    8     IDENTIFIER            'print'
+16    13    OPENPARENTHESIS       '('
+16    14    IDENTIFIER            'i'
+16    15    CLOSEPARENTHESIS      ')'
+17    4     RIGHTBRACE            '}'
+19    4     OPENMULTILINECOMMENT  '/*'
+22    5     CLOSEMULTILINECOMMENT '*/'
+23    4     KEYWORD               'return'
+24    0     RIGHTBRACE            '}'
+----------------------------------------------------------------------
+Total tokens: 66
+── END OF test_mixed_program ───────────────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_numbers_invalid.txt                                           ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+0x
+0b
+0o
+0x_
+0x__1
+0x_1
+0x1_
+0x1__1
+0b_
+0b_0
+0b0_
+0b0__0
+0o_
+0o_0
+0o0_
+0o0__0
+5_
+5__5
+5_1_
+5_e2
+5e_2
+5e2_
+5e
+5e+
+5e-
+5._5
+5e2.5
+1.2.3
+0b12
+0o8
+1.2.3.4.5
+5._5._5
+── PARSED (test/results/test_numbers_invalid.out) ──────────────────────
+Tokens from file: test/test_numbers_invalid.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     ERROR                 'number with prefix requires at least one digit: 0x'
+2     0     ERROR                 'number with prefix requires at least one digit: 0b'
+3     0     ERROR                 'number with prefix requires at least one digit: 0o'
+4     2     ERROR                 'invalid separator placement: 0x_'
+5     2     ERROR                 'invalid separator placement: 0x__1'
+6     2     ERROR                 'invalid separator placement: 0x_1'
+7     3     ERROR                 'invalid separator placement: 0x1_'
+8     3     ERROR                 'consecutive separators: 0x1__1'
+9     2     ERROR                 'invalid separator placement: 0b_'
+10    2     ERROR                 'invalid separator placement: 0b_0'
+11    3     ERROR                 'invalid separator placement: 0b0_'
+12    3     ERROR                 'consecutive separators: 0b0__0'
+13    2     ERROR                 'invalid separator placement: 0o_'
+14    2     ERROR                 'invalid separator placement: 0o_0'
+15    3     ERROR                 'invalid separator placement: 0o0_'
+16    3     ERROR                 'consecutive separators: 0o0__0'
+17    1     ERROR                 'invalid separator placement: 5_'
+18    1     ERROR                 'consecutive separators: 5__5'
+19    3     ERROR                 'invalid separator placement: 5_1_'
+20    1     ERROR                 'separator must be between digits: 5_e2'
+21    2     ERROR                 'separator must be between digits: 5e_2'
+22    3     ERROR                 'invalid separator placement: 5e2_'
+23    1     ERROR                 'exponent must have digit after: 5e'
+24    1     ERROR                 'exponent must have digit after: 5e+'
+25    1     ERROR                 'exponent must have digit after: 5e-'
+26    2     ERROR                 'separator must be between digits: 5._5'
+27    3     ERROR                 'dot after exponent: 5e2.5'
+28    3     ERROR                 'multiple dots in number: 1.2.3'
+29    0     ERROR                 'invalid digit after prefix: 0b12'
+30    0     ERROR                 'invalid digit after prefix: 0o8'
+31    3     ERROR                 'multiple dots in number: 1.2.3.4.5'
+32    2     ERROR                 'separator must be between digits: 5._5._5'
+----------------------------------------------------------------------
+Total tokens: 32
+── END OF test_numbers_invalid ─────────────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_numbers_valid.txt                                             ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+0
+1
+42
+100
+0_1
+1_000_000
+5_5
+
+0b0
+0b1
+0b01
+0b1010
+0b1_0
+0b1_0_1
+
+0o0
+0o7
+0o12
+0o7_7
+
+0x0
+0x1
+0xf
+0xF
+0xdead
+0xDEAD
+0x1_0
+0x1f_ff
+
+5.5
+.5
+0.5
+123.456
+1_0.5
+1.5_5
+
+5e2
+5e0
+5e+2
+5e-2
+5E2
+5E+2
+5e+0
+
+5.e2
+5.e+2
+.5e2
+.5e+2
+0.e5
+
+123e5
+1.5e2
+1.5e+2
+1.5e-2
+── PARSED (test/results/test_numbers_valid.out) ────────────────────────
+Tokens from file: test/test_numbers_valid.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     INTEGER               '0'
+2     0     INTEGER               '1'
+3     0     INTEGER               '42'
+4     0     INTEGER               '100'
+5     0     INTEGER               '0_1'
+6     0     INTEGER               '1_000_000'
+7     0     INTEGER               '5_5'
+9     0     BINARY                '0b0'
+10    0     BINARY                '0b1'
+11    0     BINARY                '0b01'
+12    0     BINARY                '0b1010'
+13    0     BINARY                '0b1_0'
+14    0     BINARY                '0b1_0_1'
+16    0     OCTAL                 '0o0'
+17    0     OCTAL                 '0o7'
+18    0     OCTAL                 '0o12'
+19    0     OCTAL                 '0o7_7'
+21    0     HEXADECIMAL           '0x0'
+22    0     HEXADECIMAL           '0x1'
+23    0     HEXADECIMAL           '0xf'
+24    0     HEXADECIMAL           '0xF'
+25    0     HEXADECIMAL           '0xdead'
+26    0     HEXADECIMAL           '0xDEAD'
+27    0     HEXADECIMAL           '0x1_0'
+28    0     HEXADECIMAL           '0x1f_ff'
+30    0     FLOAT                 '5.5'
+31    0     FLOAT                 '.5'
+32    0     FLOAT                 '0.5'
+33    0     FLOAT                 '123.456'
+34    0     FLOAT                 '1_0.5'
+35    0     FLOAT                 '1.5_5'
+37    0     FLOAT                 '5e2'
+38    0     FLOAT                 '5e0'
+39    0     FLOAT                 '5e+2'
+40    0     FLOAT                 '5e-2'
+41    0     FLOAT                 '5E2'
+42    0     FLOAT                 '5E+2'
+43    0     FLOAT                 '5e+0'
+45    0     FLOAT                 '5.e2'
+46    0     FLOAT                 '5.e+2'
+47    0     FLOAT                 '.5e2'
+48    0     FLOAT                 '.5e+2'
+49    0     FLOAT                 '0.e5'
+51    0     FLOAT                 '123e5'
+52    0     FLOAT                 '1.5e2'
+53    0     FLOAT                 '1.5e+2'
+54    0     FLOAT                 '1.5e-2'
+----------------------------------------------------------------------
+Total tokens: 47
+── END OF test_numbers_valid ───────────────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_operators_separators.txt                                      ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+= == != < > <= >= && || ! & | % ^ ~ << >>
+a==b
+a<b
+a<=b
+a!=b&&c||d
+a<<b
+a>>b
+=== !== &&& ||| <<< >>>
+, . : ; ( ) { } [ ]
+,, :: () [] {}
+foo(1, 2)
+arr[0]
+obj.prop
+fn() { }
+a**b
+5**2
+x**y**z
+**
+── PARSED (test/results/test_operators_separators.out) ─────────────────
+Tokens from file: test/test_operators_separators.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     OPERATOR              '='
+1     2     OPERATOR              '=='
+1     5     OPERATOR              '!='
+1     8     OPERATOR              '<'
+1     10    OPERATOR              '>'
+1     12    OPERATOR              '<='
+1     15    OPERATOR              '>='
+1     18    OPERATOR              '&&'
+1     21    OPERATOR              '||'
+1     24    OPERATOR              '!'
+1     26    OPERATOR              '&'
+1     28    OPERATOR              '|'
+1     30    OPERATOR              '%'
+1     32    OPERATOR              '^'
+1     34    OPERATOR              '~'
+1     36    OPERATOR              '<<'
+1     39    OPERATOR              '>>'
+2     0     IDENTIFIER            'a'
+2     1     OPERATOR              '=='
+2     3     IDENTIFIER            'b'
+3     0     IDENTIFIER            'a'
+3     1     OPERATOR              '<'
+3     2     IDENTIFIER            'b'
+4     0     IDENTIFIER            'a'
+4     1     OPERATOR              '<='
+4     3     IDENTIFIER            'b'
+5     0     IDENTIFIER            'a'
+5     1     OPERATOR              '!='
+5     3     IDENTIFIER            'b'
+5     4     OPERATOR              '&&'
+5     6     IDENTIFIER            'c'
+5     7     OPERATOR              '||'
+5     9     IDENTIFIER            'd'
+6     0     IDENTIFIER            'a'
+6     1     OPERATOR              '<<'
+6     3     IDENTIFIER            'b'
+7     0     IDENTIFIER            'a'
+7     1     OPERATOR              '>>'
+7     3     IDENTIFIER            'b'
+8     0     OPERATOR              '=='
+8     2     OPERATOR              '='
+8     4     OPERATOR              '!='
+8     6     OPERATOR              '='
+8     8     OPERATOR              '&&'
+8     10    OPERATOR              '&'
+8     12    OPERATOR              '||'
+8     14    OPERATOR              '|'
+8     16    OPERATOR              '<<'
+8     18    OPERATOR              '<'
+8     20    OPERATOR              '>>'
+8     22    OPERATOR              '>'
+9     0     COMMA                 ','
+9     2     DOT                   '.'
+9     4     COLON                 ':'
+9     6     SEMICOLON             ';'
+9     8     OPENPARENTHESIS       '('
+9     10    CLOSEPARENTHESIS      ')'
+9     12    LEFTBRACE             '{'
+9     14    RIGHTBRACE            '}'
+9     16    LEFTBRACKET           '['
+9     18    RIGHTBRACKET          ']'
+10    0     COMMA                 ','
+10    1     COMMA                 ','
+10    3     COLON                 ':'
+10    4     COLON                 ':'
+10    6     OPENPARENTHESIS       '('
+10    7     CLOSEPARENTHESIS      ')'
+10    9     LEFTBRACKET           '['
+10    10    RIGHTBRACKET          ']'
+10    12    LEFTBRACE             '{'
+10    13    RIGHTBRACE            '}'
+11    0     IDENTIFIER            'foo'
+11    3     OPENPARENTHESIS       '('
+11    4     INTEGER               '1'
+11    5     COMMA                 ','
+11    7     INTEGER               '2'
+11    8     CLOSEPARENTHESIS      ')'
+12    0     IDENTIFIER            'arr'
+12    3     LEFTBRACKET           '['
+12    4     INTEGER               '0'
+12    5     RIGHTBRACKET          ']'
+13    0     IDENTIFIER            'obj'
+13    3     DOT                   '.'
+13    4     IDENTIFIER            'prop'
+14    0     KEYWORD               'fn'
+14    2     OPENPARENTHESIS       '('
+14    3     CLOSEPARENTHESIS      ')'
+14    5     LEFTBRACE             '{'
+14    7     RIGHTBRACE            '}'
+15    0     IDENTIFIER            'a'
+15    1     EXPONENT              '**'
+15    3     IDENTIFIER            'b'
+16    0     INTEGER               '5'
+16    1     EXPONENT              '**'
+16    3     INTEGER               '2'
+17    0     IDENTIFIER            'x'
+17    1     EXPONENT              '**'
+17    3     IDENTIFIER            'y'
+17    4     EXPONENT              '**'
+17    6     IDENTIFIER            'z'
+18    0     EXPONENT              '**'
+----------------------------------------------------------------------
+Total tokens: 101
+── END OF test_operators_separators ────────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_strings.txt                                                   ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+"hello"
+""
+"hello world"
+"hello\"world"
+"hello\\world"
+"a\"b\"c"
+"\\\\"
+"tab\there"
+"with // inside"
+"with /* and */ inside"
+"unterminated
+── PARSED (test/results/test_strings.out) ──────────────────────────────
+Tokens from file: test/test_strings.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     STRING                '"hello"'
+2     0     STRING                '""'
+3     0     STRING                '"hello world"'
+4     0     STRING                '"hello\"world"'
+5     0     STRING                '"hello\\world"'
+6     0     STRING                '"a\"b\"c"'
+7     0     STRING                '"\\\\"'
+8     0     STRING                '"tab\there"'
+9     0     STRING                '"with // inside"'
+10    0     STRING                '"with /* and */ inside"'
+11    0     ERROR                 'unterminated string: "unterminated'
+----------------------------------------------------------------------
+Total tokens: 11
+── END OF test_strings ─────────────────────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_trash_chaos.txt                                               ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+import"a"import"b"import"c"
+    var   x=1;    var    y=2;    var    z=3;
+/*c*/if(/*c*/x/*c*/==/*c*/1/*c*/){x=2;}/*c*/
+if(x>0&&x<100||x==50&&x!=25){x++;}
+foo(bar(baz(qux(1,2,3),4,5),6),7);
+a=b=c=d=e=f=g=h=1;
+arr[0][1][2][3][4]=x;
+obj.a.b.c.d.e=f;
+x=-(-(-(-1)));
+!!!!!!!x;
+~~~~~~~x;
+/////comment
+/*//*//*//*/var x=1;
+5._5+1.2.3+0b12+5e2.5;
+── PARSED (test/results/test_trash_chaos.out) ──────────────────────────
+Tokens from file: test/test_trash_chaos.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     KEYWORD               'import'
+1     6     STRING                '"a"'
+1     9     KEYWORD               'import'
+1     15    STRING                '"b"'
+1     18    KEYWORD               'import'
+1     24    STRING                '"c"'
+2     4     KEYWORD               'var'
+2     10    IDENTIFIER            'x'
+2     11    OPERATOR              '='
+2     12    INTEGER               '1'
+2     13    SEMICOLON             ';'
+2     18    KEYWORD               'var'
+2     25    IDENTIFIER            'y'
+2     26    OPERATOR              '='
+2     27    INTEGER               '2'
+2     28    SEMICOLON             ';'
+2     33    KEYWORD               'var'
+2     40    IDENTIFIER            'z'
+2     41    OPERATOR              '='
+2     42    INTEGER               '3'
+2     43    SEMICOLON             ';'
+3     0     OPENMULTILINECOMMENT  '/*'
+3     3     CLOSEMULTILINECOMMENT '*/'
+3     5     KEYWORD               'if'
+3     7     OPENPARENTHESIS       '('
+3     8     OPENMULTILINECOMMENT  '/*'
+3     11    CLOSEMULTILINECOMMENT '*/'
+3     13    IDENTIFIER            'x'
+3     14    OPENMULTILINECOMMENT  '/*'
+3     17    CLOSEMULTILINECOMMENT '*/'
+3     19    OPERATOR              '=='
+3     21    OPENMULTILINECOMMENT  '/*'
+3     24    CLOSEMULTILINECOMMENT '*/'
+3     26    INTEGER               '1'
+3     27    OPENMULTILINECOMMENT  '/*'
+3     30    CLOSEMULTILINECOMMENT '*/'
+3     32    CLOSEPARENTHESIS      ')'
+3     33    LEFTBRACE             '{'
+3     34    IDENTIFIER            'x'
+3     35    OPERATOR              '='
+3     36    INTEGER               '2'
+3     37    SEMICOLON             ';'
+3     38    RIGHTBRACE            '}'
+3     39    OPENMULTILINECOMMENT  '/*'
+3     42    CLOSEMULTILINECOMMENT '*/'
+4     0     KEYWORD               'if'
+4     2     OPENPARENTHESIS       '('
+4     3     IDENTIFIER            'x'
+4     4     OPERATOR              '>'
+4     5     INTEGER               '0'
+4     6     OPERATOR              '&&'
+4     8     IDENTIFIER            'x'
+4     9     OPERATOR              '<'
+4     10    INTEGER               '100'
+4     13    OPERATOR              '||'
+4     15    IDENTIFIER            'x'
+4     16    OPERATOR              '=='
+4     18    INTEGER               '50'
+4     20    OPERATOR              '&&'
+4     22    IDENTIFIER            'x'
+4     23    OPERATOR              '!='
+4     25    INTEGER               '25'
+4     27    CLOSEPARENTHESIS      ')'
+4     28    LEFTBRACE             '{'
+4     29    IDENTIFIER            'x'
+4     30    PLUS                  '+'
+4     31    PLUS                  '+'
+4     32    SEMICOLON             ';'
+4     33    RIGHTBRACE            '}'
+5     0     IDENTIFIER            'foo'
+5     3     OPENPARENTHESIS       '('
+5     4     IDENTIFIER            'bar'
+5     7     OPENPARENTHESIS       '('
+5     8     IDENTIFIER            'baz'
+5     11    OPENPARENTHESIS       '('
+5     12    IDENTIFIER            'qux'
+5     15    OPENPARENTHESIS       '('
+5     16    INTEGER               '1'
+5     17    COMMA                 ','
+5     18    INTEGER               '2'
+5     19    COMMA                 ','
+5     20    INTEGER               '3'
+5     21    CLOSEPARENTHESIS      ')'
+5     22    COMMA                 ','
+5     23    INTEGER               '4'
+5     24    COMMA                 ','
+5     25    INTEGER               '5'
+5     26    CLOSEPARENTHESIS      ')'
+5     27    COMMA                 ','
+5     28    INTEGER               '6'
+5     29    CLOSEPARENTHESIS      ')'
+5     30    COMMA                 ','
+5     31    INTEGER               '7'
+5     32    CLOSEPARENTHESIS      ')'
+5     33    SEMICOLON             ';'
+6     0     IDENTIFIER            'a'
+6     1     OPERATOR              '='
+6     2     IDENTIFIER            'b'
+6     3     OPERATOR              '='
+6     4     IDENTIFIER            'c'
+6     5     OPERATOR              '='
+6     6     IDENTIFIER            'd'
+6     7     OPERATOR              '='
+6     8     IDENTIFIER            'e'
+6     9     OPERATOR              '='
+6     10    IDENTIFIER            'f'
+6     11    OPERATOR              '='
+6     12    IDENTIFIER            'g'
+6     13    OPERATOR              '='
+6     14    IDENTIFIER            'h'
+6     15    OPERATOR              '='
+6     16    INTEGER               '1'
+6     17    SEMICOLON             ';'
+7     0     IDENTIFIER            'arr'
+7     3     LEFTBRACKET           '['
+7     4     INTEGER               '0'
+7     5     RIGHTBRACKET          ']'
+7     6     LEFTBRACKET           '['
+7     7     INTEGER               '1'
+7     8     RIGHTBRACKET          ']'
+7     9     LEFTBRACKET           '['
+7     10    INTEGER               '2'
+7     11    RIGHTBRACKET          ']'
+7     12    LEFTBRACKET           '['
+7     13    INTEGER               '3'
+7     14    RIGHTBRACKET          ']'
+7     15    LEFTBRACKET           '['
+7     16    INTEGER               '4'
+7     17    RIGHTBRACKET          ']'
+7     18    OPERATOR              '='
+7     19    IDENTIFIER            'x'
+7     20    SEMICOLON             ';'
+8     0     IDENTIFIER            'obj'
+8     3     DOT                   '.'
+8     4     IDENTIFIER            'a'
+8     5     DOT                   '.'
+8     6     IDENTIFIER            'b'
+8     7     DOT                   '.'
+8     8     IDENTIFIER            'c'
+8     9     DOT                   '.'
+8     10    IDENTIFIER            'd'
+8     11    DOT                   '.'
+8     12    IDENTIFIER            'e'
+8     13    OPERATOR              '='
+8     14    IDENTIFIER            'f'
+8     15    SEMICOLON             ';'
+9     0     IDENTIFIER            'x'
+9     1     OPERATOR              '='
+9     2     MINUS                 '-'
+9     3     OPENPARENTHESIS       '('
+9     4     MINUS                 '-'
+9     5     OPENPARENTHESIS       '('
+9     6     MINUS                 '-'
+9     7     OPENPARENTHESIS       '('
+9     8     MINUS                 '-'
+9     9     INTEGER               '1'
+9     10    CLOSEPARENTHESIS      ')'
+9     11    CLOSEPARENTHESIS      ')'
+9     12    CLOSEPARENTHESIS      ')'
+9     13    SEMICOLON             ';'
+10    0     OPERATOR              '!'
+10    1     OPERATOR              '!'
+10    2     OPERATOR              '!'
+10    3     OPERATOR              '!'
+10    4     OPERATOR              '!'
+10    5     OPERATOR              '!'
+10    6     OPERATOR              '!'
+10    7     IDENTIFIER            'x'
+10    8     SEMICOLON             ';'
+11    0     OPERATOR              '~'
+11    1     OPERATOR              '~'
+11    2     OPERATOR              '~'
+11    3     OPERATOR              '~'
+11    4     OPERATOR              '~'
+11    5     OPERATOR              '~'
+11    6     OPERATOR              '~'
+11    7     IDENTIFIER            'x'
+11    8     SEMICOLON             ';'
+12    0     SINGLELINECOMMENT     '/////comment'
+13    0     OPENMULTILINECOMMENT  '/*'
+13    4     CLOSEMULTILINECOMMENT '*/'
+13    6     OPENMULTILINECOMMENT  '/*'
+13    10    CLOSEMULTILINECOMMENT '*/'
+13    12    KEYWORD               'var'
+13    16    IDENTIFIER            'x'
+13    17    OPERATOR              '='
+13    18    INTEGER               '1'
+13    19    SEMICOLON             ';'
+14    2     ERROR                 'separator must be between digits: 5._5'
+14    4     PLUS                  '+'
+14    8     ERROR                 'multiple dots in number: 1.2.3'
+14    10    PLUS                  '+'
+14    11    ERROR                 'invalid digit after prefix: 0b12'
+14    15    PLUS                  '+'
+14    19    ERROR                 'dot after exponent: 5e2.5'
+14    21    SEMICOLON             ';'
+----------------------------------------------------------------------
+Total tokens: 196
+── END OF test_trash_chaos ─────────────────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_trash_comments_weird.txt                                      ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+/*comment*/x/*comment*/=/*comment*/1/*comment*/;
+var/*c*/x/*c*/=/*c*/1/*c*/;
+// comment
+//comment
+//   comment with spaces
+var x=1;// trailing
+/*a*//*b*//*c*/
+/*/*/*/*/*/*/
+/*/*/*not closed*/
+//unterminated /* multiline opener in single-line comment
+foo(1/*,*/2/*,*/3);
+/* unclosed at EOF
+   this should be swallowed
+   fn main() {}
+── PARSED (test/results/test_trash_comments_weird.out) ─────────────────
+Tokens from file: test/test_trash_comments_weird.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     OPENMULTILINECOMMENT  '/*'
+1     9     CLOSEMULTILINECOMMENT '*/'
+1     11    IDENTIFIER            'x'
+1     12    OPENMULTILINECOMMENT  '/*'
+1     21    CLOSEMULTILINECOMMENT '*/'
+1     23    OPERATOR              '='
+1     24    OPENMULTILINECOMMENT  '/*'
+1     33    CLOSEMULTILINECOMMENT '*/'
+1     35    INTEGER               '1'
+1     36    OPENMULTILINECOMMENT  '/*'
+1     45    CLOSEMULTILINECOMMENT '*/'
+1     47    SEMICOLON             ';'
+2     0     KEYWORD               'var'
+2     3     OPENMULTILINECOMMENT  '/*'
+2     6     CLOSEMULTILINECOMMENT '*/'
+2     8     IDENTIFIER            'x'
+2     9     OPENMULTILINECOMMENT  '/*'
+2     12    CLOSEMULTILINECOMMENT '*/'
+2     14    OPERATOR              '='
+2     15    OPENMULTILINECOMMENT  '/*'
+2     18    CLOSEMULTILINECOMMENT '*/'
+2     20    INTEGER               '1'
+2     21    OPENMULTILINECOMMENT  '/*'
+2     24    CLOSEMULTILINECOMMENT '*/'
+2     26    SEMICOLON             ';'
+3     0     SINGLELINECOMMENT     '// comment'
+4     0     SINGLELINECOMMENT     '//comment'
+5     0     SINGLELINECOMMENT     '//   comment with spaces'
+6     0     KEYWORD               'var'
+6     4     IDENTIFIER            'x'
+6     5     OPERATOR              '='
+6     6     INTEGER               '1'
+6     7     SEMICOLON             ';'
+6     8     SINGLELINECOMMENT     '// trailing'
+7     0     OPENMULTILINECOMMENT  '/*'
+7     8     CLOSEMULTILINECOMMENT '*/'
+7     10    OPENMULTILINECOMMENT  '/*'
+7     13    CLOSEMULTILINECOMMENT '*/'
+8     0     OPENMULTILINECOMMENT  '/*'
+8     3     CLOSEMULTILINECOMMENT '*/'
+8     5     MULTIPLY              '*'
+8     6     OPENMULTILINECOMMENT  '/*'
+8     9     CLOSEMULTILINECOMMENT '*/'
+8     11    MULTIPLY              '*'
+8     12    DIVIDE                '/'
+9     0     OPENMULTILINECOMMENT  '/*'
+9     3     CLOSEMULTILINECOMMENT '*/'
+9     5     MULTIPLY              '*'
+9     6     IDENTIFIER            'not'
+9     10    IDENTIFIER            'closed'
+9     16    MULTIPLY              '*'
+9     17    DIVIDE                '/'
+10    0     SINGLELINECOMMENT     '//unterminated /* multiline opener in single-line comment'
+11    0     IDENTIFIER            'foo'
+11    3     OPENPARENTHESIS       '('
+11    4     INTEGER               '1'
+11    5     OPENMULTILINECOMMENT  '/*'
+11    8     CLOSEMULTILINECOMMENT '*/'
+11    10    INTEGER               '2'
+11    11    OPENMULTILINECOMMENT  '/*'
+11    14    CLOSEMULTILINECOMMENT '*/'
+11    16    INTEGER               '3'
+11    17    CLOSEPARENTHESIS      ')'
+11    18    SEMICOLON             ';'
+12    0     OPENMULTILINECOMMENT  '/*'
+12    0     ERROR                 'unterminated multiline comment'
+----------------------------------------------------------------------
+Total tokens: 66
+── END OF test_trash_comments_weird ────────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_trash_deep_nesting.txt                                        ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+((((((((((((((((((((1))))))))))))))))))))
+[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]
+{{{{{{{{{{{{{{{{{{{{1}}}}}}}}}}}}}}}}}}}}
+(((((x+y)*(x-y))/((a+b)*(a-b)))-((c+d)*(c-d))))
+if((a&&b)||(c&&d)){if(e||f){if(g&&h){x=1;}}}
+a=(b+(c+(d+(e+(f+(g+h))))))
+── PARSED (test/results/test_trash_deep_nesting.out) ───────────────────
+Tokens from file: test/test_trash_deep_nesting.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     OPENPARENTHESIS       '('
+1     1     OPENPARENTHESIS       '('
+1     2     OPENPARENTHESIS       '('
+1     3     OPENPARENTHESIS       '('
+1     4     OPENPARENTHESIS       '('
+1     5     OPENPARENTHESIS       '('
+1     6     OPENPARENTHESIS       '('
+1     7     OPENPARENTHESIS       '('
+1     8     OPENPARENTHESIS       '('
+1     9     OPENPARENTHESIS       '('
+1     10    OPENPARENTHESIS       '('
+1     11    OPENPARENTHESIS       '('
+1     12    OPENPARENTHESIS       '('
+1     13    OPENPARENTHESIS       '('
+1     14    OPENPARENTHESIS       '('
+1     15    OPENPARENTHESIS       '('
+1     16    OPENPARENTHESIS       '('
+1     17    OPENPARENTHESIS       '('
+1     18    OPENPARENTHESIS       '('
+1     19    OPENPARENTHESIS       '('
+1     20    INTEGER               '1'
+1     21    CLOSEPARENTHESIS      ')'
+1     22    CLOSEPARENTHESIS      ')'
+1     23    CLOSEPARENTHESIS      ')'
+1     24    CLOSEPARENTHESIS      ')'
+1     25    CLOSEPARENTHESIS      ')'
+1     26    CLOSEPARENTHESIS      ')'
+1     27    CLOSEPARENTHESIS      ')'
+1     28    CLOSEPARENTHESIS      ')'
+1     29    CLOSEPARENTHESIS      ')'
+1     30    CLOSEPARENTHESIS      ')'
+1     31    CLOSEPARENTHESIS      ')'
+1     32    CLOSEPARENTHESIS      ')'
+1     33    CLOSEPARENTHESIS      ')'
+1     34    CLOSEPARENTHESIS      ')'
+1     35    CLOSEPARENTHESIS      ')'
+1     36    CLOSEPARENTHESIS      ')'
+1     37    CLOSEPARENTHESIS      ')'
+1     38    CLOSEPARENTHESIS      ')'
+1     39    CLOSEPARENTHESIS      ')'
+1     40    CLOSEPARENTHESIS      ')'
+2     0     LEFTBRACKET           '['
+2     1     LEFTBRACKET           '['
+2     2     LEFTBRACKET           '['
+2     3     LEFTBRACKET           '['
+2     4     LEFTBRACKET           '['
+2     5     LEFTBRACKET           '['
+2     6     LEFTBRACKET           '['
+2     7     LEFTBRACKET           '['
+2     8     LEFTBRACKET           '['
+2     9     LEFTBRACKET           '['
+2     10    LEFTBRACKET           '['
+2     11    LEFTBRACKET           '['
+2     12    LEFTBRACKET           '['
+2     13    LEFTBRACKET           '['
+2     14    LEFTBRACKET           '['
+2     15    LEFTBRACKET           '['
+2     16    LEFTBRACKET           '['
+2     17    LEFTBRACKET           '['
+2     18    LEFTBRACKET           '['
+2     19    LEFTBRACKET           '['
+2     20    INTEGER               '1'
+2     21    RIGHTBRACKET          ']'
+2     22    RIGHTBRACKET          ']'
+2     23    RIGHTBRACKET          ']'
+2     24    RIGHTBRACKET          ']'
+2     25    RIGHTBRACKET          ']'
+2     26    RIGHTBRACKET          ']'
+2     27    RIGHTBRACKET          ']'
+2     28    RIGHTBRACKET          ']'
+2     29    RIGHTBRACKET          ']'
+2     30    RIGHTBRACKET          ']'
+2     31    RIGHTBRACKET          ']'
+2     32    RIGHTBRACKET          ']'
+2     33    RIGHTBRACKET          ']'
+2     34    RIGHTBRACKET          ']'
+2     35    RIGHTBRACKET          ']'
+2     36    RIGHTBRACKET          ']'
+2     37    RIGHTBRACKET          ']'
+2     38    RIGHTBRACKET          ']'
+2     39    RIGHTBRACKET          ']'
+2     40    RIGHTBRACKET          ']'
+3     0     LEFTBRACE             '{'
+3     1     LEFTBRACE             '{'
+3     2     LEFTBRACE             '{'
+3     3     LEFTBRACE             '{'
+3     4     LEFTBRACE             '{'
+3     5     LEFTBRACE             '{'
+3     6     LEFTBRACE             '{'
+3     7     LEFTBRACE             '{'
+3     8     LEFTBRACE             '{'
+3     9     LEFTBRACE             '{'
+3     10    LEFTBRACE             '{'
+3     11    LEFTBRACE             '{'
+3     12    LEFTBRACE             '{'
+3     13    LEFTBRACE             '{'
+3     14    LEFTBRACE             '{'
+3     15    LEFTBRACE             '{'
+3     16    LEFTBRACE             '{'
+3     17    LEFTBRACE             '{'
+3     18    LEFTBRACE             '{'
+3     19    LEFTBRACE             '{'
+3     20    INTEGER               '1'
+3     21    RIGHTBRACE            '}'
+3     22    RIGHTBRACE            '}'
+3     23    RIGHTBRACE            '}'
+3     24    RIGHTBRACE            '}'
+3     25    RIGHTBRACE            '}'
+3     26    RIGHTBRACE            '}'
+3     27    RIGHTBRACE            '}'
+3     28    RIGHTBRACE            '}'
+3     29    RIGHTBRACE            '}'
+3     30    RIGHTBRACE            '}'
+3     31    RIGHTBRACE            '}'
+3     32    RIGHTBRACE            '}'
+3     33    RIGHTBRACE            '}'
+3     34    RIGHTBRACE            '}'
+3     35    RIGHTBRACE            '}'
+3     36    RIGHTBRACE            '}'
+3     37    RIGHTBRACE            '}'
+3     38    RIGHTBRACE            '}'
+3     39    RIGHTBRACE            '}'
+3     40    RIGHTBRACE            '}'
+4     0     OPENPARENTHESIS       '('
+4     1     OPENPARENTHESIS       '('
+4     2     OPENPARENTHESIS       '('
+4     3     OPENPARENTHESIS       '('
+4     4     OPENPARENTHESIS       '('
+4     5     IDENTIFIER            'x'
+4     6     PLUS                  '+'
+4     7     IDENTIFIER            'y'
+4     8     CLOSEPARENTHESIS      ')'
+4     9     MULTIPLY              '*'
+4     10    OPENPARENTHESIS       '('
+4     11    IDENTIFIER            'x'
+4     12    MINUS                 '-'
+4     13    IDENTIFIER            'y'
+4     14    CLOSEPARENTHESIS      ')'
+4     15    CLOSEPARENTHESIS      ')'
+4     16    DIVIDE                '/'
+4     17    OPENPARENTHESIS       '('
+4     18    OPENPARENTHESIS       '('
+4     19    IDENTIFIER            'a'
+4     20    PLUS                  '+'
+4     21    IDENTIFIER            'b'
+4     22    CLOSEPARENTHESIS      ')'
+4     23    MULTIPLY              '*'
+4     24    OPENPARENTHESIS       '('
+4     25    IDENTIFIER            'a'
+4     26    MINUS                 '-'
+4     27    IDENTIFIER            'b'
+4     28    CLOSEPARENTHESIS      ')'
+4     29    CLOSEPARENTHESIS      ')'
+4     30    CLOSEPARENTHESIS      ')'
+4     31    MINUS                 '-'
+4     32    OPENPARENTHESIS       '('
+4     33    OPENPARENTHESIS       '('
+4     34    IDENTIFIER            'c'
+4     35    PLUS                  '+'
+4     36    IDENTIFIER            'd'
+4     37    CLOSEPARENTHESIS      ')'
+4     38    MULTIPLY              '*'
+4     39    OPENPARENTHESIS       '('
+4     40    IDENTIFIER            'c'
+4     41    MINUS                 '-'
+4     42    IDENTIFIER            'd'
+4     43    CLOSEPARENTHESIS      ')'
+4     44    CLOSEPARENTHESIS      ')'
+4     45    CLOSEPARENTHESIS      ')'
+4     46    CLOSEPARENTHESIS      ')'
+5     0     KEYWORD               'if'
+5     2     OPENPARENTHESIS       '('
+5     3     OPENPARENTHESIS       '('
+5     4     IDENTIFIER            'a'
+5     5     OPERATOR              '&&'
+5     7     IDENTIFIER            'b'
+5     8     CLOSEPARENTHESIS      ')'
+5     9     OPERATOR              '||'
+5     11    OPENPARENTHESIS       '('
+5     12    IDENTIFIER            'c'
+5     13    OPERATOR              '&&'
+5     15    IDENTIFIER            'd'
+5     16    CLOSEPARENTHESIS      ')'
+5     17    CLOSEPARENTHESIS      ')'
+5     18    LEFTBRACE             '{'
+5     19    KEYWORD               'if'
+5     21    OPENPARENTHESIS       '('
+5     22    IDENTIFIER            'e'
+5     23    OPERATOR              '||'
+5     25    IDENTIFIER            'f'
+5     26    CLOSEPARENTHESIS      ')'
+5     27    LEFTBRACE             '{'
+5     28    KEYWORD               'if'
+5     30    OPENPARENTHESIS       '('
+5     31    IDENTIFIER            'g'
+5     32    OPERATOR              '&&'
+5     34    IDENTIFIER            'h'
+5     35    CLOSEPARENTHESIS      ')'
+5     36    LEFTBRACE             '{'
+5     37    IDENTIFIER            'x'
+5     38    OPERATOR              '='
+5     39    INTEGER               '1'
+5     40    SEMICOLON             ';'
+5     41    RIGHTBRACE            '}'
+5     42    RIGHTBRACE            '}'
+5     43    RIGHTBRACE            '}'
+6     0     IDENTIFIER            'a'
+6     1     OPERATOR              '='
+6     2     OPENPARENTHESIS       '('
+6     3     IDENTIFIER            'b'
+6     4     PLUS                  '+'
+6     5     OPENPARENTHESIS       '('
+6     6     IDENTIFIER            'c'
+6     7     PLUS                  '+'
+6     8     OPENPARENTHESIS       '('
+6     9     IDENTIFIER            'd'
+6     10    PLUS                  '+'
+6     11    OPENPARENTHESIS       '('
+6     12    IDENTIFIER            'e'
+6     13    PLUS                  '+'
+6     14    OPENPARENTHESIS       '('
+6     15    IDENTIFIER            'f'
+6     16    PLUS                  '+'
+6     17    OPENPARENTHESIS       '('
+6     18    IDENTIFIER            'g'
+6     19    PLUS                  '+'
+6     20    IDENTIFIER            'h'
+6     21    CLOSEPARENTHESIS      ')'
+6     22    CLOSEPARENTHESIS      ')'
+6     23    CLOSEPARENTHESIS      ')'
+6     24    CLOSEPARENTHESIS      ')'
+6     25    CLOSEPARENTHESIS      ')'
+6     26    CLOSEPARENTHESIS      ')'
+----------------------------------------------------------------------
+Total tokens: 233
+── END OF test_trash_deep_nesting ──────────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_trash_errors_everywhere.txt                                   ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+@#$%^&~
+@@@
+###
+1@2@3@4
+foo@bar@baz
+"unterminated
+'unterminated
+`unterminated
+\unterminated
+1._5.2.3._4
+0b12.5
+0x.5
+0o8
+0xZZ
+0b22
+"a"@b"c"@d"e"
+;;;:::,,,..(
+)][}{)(][}{
+── PARSED (test/results/test_trash_errors_everywhere.out) ──────────────
+Tokens from file: test/test_trash_errors_everywhere.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     ERROR                 '@'
+1     1     ERROR                 '#'
+1     2     ERROR                 '$'
+1     3     OPERATOR              '%'
+1     4     OPERATOR              '^'
+1     5     OPERATOR              '&'
+1     6     OPERATOR              '~'
+2     0     ERROR                 '@'
+2     1     ERROR                 '@'
+2     2     ERROR                 '@'
+3     0     ERROR                 '#'
+3     1     ERROR                 '#'
+3     2     ERROR                 '#'
+4     0     INTEGER               '1'
+4     1     ERROR                 '@'
+4     2     INTEGER               '2'
+4     3     ERROR                 '@'
+4     4     INTEGER               '3'
+4     5     ERROR                 '@'
+4     6     INTEGER               '4'
+5     0     IDENTIFIER            'foo'
+5     3     ERROR                 '@'
+5     4     IDENTIFIER            'bar'
+5     7     ERROR                 '@'
+5     8     IDENTIFIER            'baz'
+6     0     ERROR                 'unterminated string: "unterminated'
+7     0     ERROR                 '''
+7     1     IDENTIFIER            'unterminated'
+8     0     ERROR                 '`'
+8     1     IDENTIFIER            'unterminated'
+9     0     ERROR                 '\'
+9     1     IDENTIFIER            'unterminated'
+10    2     ERROR                 'separator must be between digits: 1._5.2.3._4'
+11    0     ERROR                 'invalid digit after prefix: 0b12'
+11    4     FLOAT                 '.5'
+12    0     ERROR                 'number with prefix requires at least one digit: 0x'
+12    2     FLOAT                 '.5'
+13    0     ERROR                 'invalid digit after prefix: 0o8'
+14    0     ERROR                 'number with prefix requires at least one digit: 0x'
+14    2     IDENTIFIER            'ZZ'
+15    0     ERROR                 'invalid digit after prefix: 0b22'
+16    0     STRING                '"a"'
+16    3     ERROR                 '@'
+16    4     IDENTIFIER            'b'
+16    5     STRING                '"c"'
+16    8     ERROR                 '@'
+16    9     IDENTIFIER            'd'
+16    10    STRING                '"e"'
+17    0     SEMICOLON             ';'
+17    1     SEMICOLON             ';'
+17    2     SEMICOLON             ';'
+17    3     COLON                 ':'
+17    4     COLON                 ':'
+17    5     COLON                 ':'
+17    6     COMMA                 ','
+17    7     COMMA                 ','
+17    8     COMMA                 ','
+17    9     DOT                   '.'
+17    10    DOT                   '.'
+17    11    OPENPARENTHESIS       '('
+18    0     CLOSEPARENTHESIS      ')'
+18    1     RIGHTBRACKET          ']'
+18    2     LEFTBRACKET           '['
+18    3     RIGHTBRACE            '}'
+18    4     LEFTBRACE             '{'
+18    5     CLOSEPARENTHESIS      ')'
+18    6     OPENPARENTHESIS       '('
+18    7     RIGHTBRACKET          ']'
+18    8     LEFTBRACKET           '['
+18    9     RIGHTBRACE            '}'
+18    10    LEFTBRACE             '{'
+----------------------------------------------------------------------
+Total tokens: 71
+── END OF test_trash_errors_everywhere ─────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_trash_glued.txt                                               ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+fn main(){if(x>0&&y<10){x=x+1;}}
+var x=42;var y=3.14;var z="hello";//comment
+if(a==b){c=d;}else{e=f;}
+foo(1,2,3);bar[0]=1;obj.prop=2;
+a<<=b;a>>=c;a&&=d;a||=e;
+x=0x1f+0b10+0o7+1.5e3+5._5;
+"str1""str2""str3";
+/*c1*/x/*c2*/y/*c3*/z;
+fn f(a int,b string){return a+b;}
+x=-1;y=!z;w=~v;u=a%2;t=a^2;
+a==b?c:d;e!=f?g:h;
+── PARSED (test/results/test_trash_glued.out) ──────────────────────────
+Tokens from file: test/test_trash_glued.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     KEYWORD               'fn'
+1     3     IDENTIFIER            'main'
+1     7     OPENPARENTHESIS       '('
+1     8     CLOSEPARENTHESIS      ')'
+1     9     LEFTBRACE             '{'
+1     10    KEYWORD               'if'
+1     12    OPENPARENTHESIS       '('
+1     13    IDENTIFIER            'x'
+1     14    OPERATOR              '>'
+1     15    INTEGER               '0'
+1     16    OPERATOR              '&&'
+1     18    IDENTIFIER            'y'
+1     19    OPERATOR              '<'
+1     20    INTEGER               '10'
+1     22    CLOSEPARENTHESIS      ')'
+1     23    LEFTBRACE             '{'
+1     24    IDENTIFIER            'x'
+1     25    OPERATOR              '='
+1     26    IDENTIFIER            'x'
+1     27    PLUS                  '+'
+1     28    INTEGER               '1'
+1     29    SEMICOLON             ';'
+1     30    RIGHTBRACE            '}'
+1     31    RIGHTBRACE            '}'
+2     0     KEYWORD               'var'
+2     4     IDENTIFIER            'x'
+2     5     OPERATOR              '='
+2     6     INTEGER               '42'
+2     8     SEMICOLON             ';'
+2     9     KEYWORD               'var'
+2     13    IDENTIFIER            'y'
+2     14    OPERATOR              '='
+2     15    FLOAT                 '3.14'
+2     19    SEMICOLON             ';'
+2     20    KEYWORD               'var'
+2     24    IDENTIFIER            'z'
+2     25    OPERATOR              '='
+2     26    STRING                '"hello"'
+2     33    SEMICOLON             ';'
+2     34    SINGLELINECOMMENT     '//comment'
+3     0     KEYWORD               'if'
+3     2     OPENPARENTHESIS       '('
+3     3     IDENTIFIER            'a'
+3     4     OPERATOR              '=='
+3     6     IDENTIFIER            'b'
+3     7     CLOSEPARENTHESIS      ')'
+3     8     LEFTBRACE             '{'
+3     9     IDENTIFIER            'c'
+3     10    OPERATOR              '='
+3     11    IDENTIFIER            'd'
+3     12    SEMICOLON             ';'
+3     13    RIGHTBRACE            '}'
+3     14    KEYWORD               'else'
+3     18    LEFTBRACE             '{'
+3     19    IDENTIFIER            'e'
+3     20    OPERATOR              '='
+3     21    IDENTIFIER            'f'
+3     22    SEMICOLON             ';'
+3     23    RIGHTBRACE            '}'
+4     0     IDENTIFIER            'foo'
+4     3     OPENPARENTHESIS       '('
+4     4     INTEGER               '1'
+4     5     COMMA                 ','
+4     6     INTEGER               '2'
+4     7     COMMA                 ','
+4     8     INTEGER               '3'
+4     9     CLOSEPARENTHESIS      ')'
+4     10    SEMICOLON             ';'
+4     11    IDENTIFIER            'bar'
+4     14    LEFTBRACKET           '['
+4     15    INTEGER               '0'
+4     16    RIGHTBRACKET          ']'
+4     17    OPERATOR              '='
+4     18    INTEGER               '1'
+4     19    SEMICOLON             ';'
+4     20    IDENTIFIER            'obj'
+4     23    DOT                   '.'
+4     24    IDENTIFIER            'prop'
+4     28    OPERATOR              '='
+4     29    INTEGER               '2'
+4     30    SEMICOLON             ';'
+5     0     IDENTIFIER            'a'
+5     1     OPERATOR              '<<'
+5     3     OPERATOR              '='
+5     4     IDENTIFIER            'b'
+5     5     SEMICOLON             ';'
+5     6     IDENTIFIER            'a'
+5     7     OPERATOR              '>>'
+5     9     OPERATOR              '='
+5     10    IDENTIFIER            'c'
+5     11    SEMICOLON             ';'
+5     12    IDENTIFIER            'a'
+5     13    OPERATOR              '&&'
+5     15    OPERATOR              '='
+5     16    IDENTIFIER            'd'
+5     17    SEMICOLON             ';'
+5     18    IDENTIFIER            'a'
+5     19    OPERATOR              '||'
+5     21    OPERATOR              '='
+5     22    IDENTIFIER            'e'
+5     23    SEMICOLON             ';'
+6     0     IDENTIFIER            'x'
+6     1     OPERATOR              '='
+6     2     HEXADECIMAL           '0x1f'
+6     6     PLUS                  '+'
+6     7     BINARY                '0b10'
+6     11    PLUS                  '+'
+6     12    OCTAL                 '0o7'
+6     15    PLUS                  '+'
+6     16    FLOAT                 '1.5e3'
+6     21    PLUS                  '+'
+6     24    ERROR                 'separator must be between digits: 5._5'
+6     26    SEMICOLON             ';'
+7     0     STRING                '"str1"'
+7     6     STRING                '"str2"'
+7     12    STRING                '"str3"'
+7     18    SEMICOLON             ';'
+8     0     OPENMULTILINECOMMENT  '/*'
+8     4     CLOSEMULTILINECOMMENT '*/'
+8     6     IDENTIFIER            'x'
+8     7     OPENMULTILINECOMMENT  '/*'
+8     11    CLOSEMULTILINECOMMENT '*/'
+8     13    IDENTIFIER            'y'
+8     14    OPENMULTILINECOMMENT  '/*'
+8     18    CLOSEMULTILINECOMMENT '*/'
+8     20    IDENTIFIER            'z'
+8     21    SEMICOLON             ';'
+9     0     KEYWORD               'fn'
+9     3     IDENTIFIER            'f'
+9     4     OPENPARENTHESIS       '('
+9     5     IDENTIFIER            'a'
+9     7     KEYWORD               'int'
+9     10    COMMA                 ','
+9     11    IDENTIFIER            'b'
+9     13    KEYWORD               'string'
+9     19    CLOSEPARENTHESIS      ')'
+9     20    LEFTBRACE             '{'
+9     21    KEYWORD               'return'
+9     28    IDENTIFIER            'a'
+9     29    PLUS                  '+'
+9     30    IDENTIFIER            'b'
+9     31    SEMICOLON             ';'
+9     32    RIGHTBRACE            '}'
+10    0     IDENTIFIER            'x'
+10    1     OPERATOR              '='
+10    2     MINUS                 '-'
+10    3     INTEGER               '1'
+10    4     SEMICOLON             ';'
+10    5     IDENTIFIER            'y'
+10    6     OPERATOR              '='
+10    7     OPERATOR              '!'
+10    8     IDENTIFIER            'z'
+10    9     SEMICOLON             ';'
+10    10    IDENTIFIER            'w'
+10    11    OPERATOR              '='
+10    12    OPERATOR              '~'
+10    13    IDENTIFIER            'v'
+10    14    SEMICOLON             ';'
+10    15    IDENTIFIER            'u'
+10    16    OPERATOR              '='
+10    17    IDENTIFIER            'a'
+10    18    OPERATOR              '%'
+10    19    INTEGER               '2'
+10    20    SEMICOLON             ';'
+10    21    IDENTIFIER            't'
+10    22    OPERATOR              '='
+10    23    IDENTIFIER            'a'
+10    24    OPERATOR              '^'
+10    25    INTEGER               '2'
+10    26    SEMICOLON             ';'
+11    0     IDENTIFIER            'a'
+11    1     OPERATOR              '=='
+11    3     IDENTIFIER            'b'
+11    4     ERROR                 '?'
+11    5     IDENTIFIER            'c'
+11    6     COLON                 ':'
+11    7     IDENTIFIER            'd'
+11    8     SEMICOLON             ';'
+11    9     IDENTIFIER            'e'
+11    10    OPERATOR              '!='
+11    12    IDENTIFIER            'f'
+11    13    ERROR                 '?'
+11    14    IDENTIFIER            'g'
+11    15    COLON                 ':'
+11    16    IDENTIFIER            'h'
+11    17    SEMICOLON             ';'
+----------------------------------------------------------------------
+Total tokens: 186
+── END OF test_trash_glued ─────────────────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_trash_spaced.txt                                              ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+fn          main          (       )
+{
+                if        (        x        >        0        )
+                {
+                                x        =        x        +        1        ;
+                }
+}
+var     x     =     4 2     ;
+var     y     =     3 . 1 4     ;
+var     z     =     "hello"     ;
+//     c o m m e n t     w i t h     s p a c e s
+foo     (     1     ,     2     ,     3     )     ;
+── PARSED (test/results/test_trash_spaced.out) ─────────────────────────
+Tokens from file: test/test_trash_spaced.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     KEYWORD               'fn'
+1     12    IDENTIFIER            'main'
+1     26    OPENPARENTHESIS       '('
+1     34    CLOSEPARENTHESIS      ')'
+2     0     LEFTBRACE             '{'
+3     16    KEYWORD               'if'
+3     26    OPENPARENTHESIS       '('
+3     35    IDENTIFIER            'x'
+3     44    OPERATOR              '>'
+3     53    INTEGER               '0'
+3     62    CLOSEPARENTHESIS      ')'
+4     16    LEFTBRACE             '{'
+5     32    IDENTIFIER            'x'
+5     41    OPERATOR              '='
+5     50    IDENTIFIER            'x'
+5     59    PLUS                  '+'
+5     68    INTEGER               '1'
+5     77    SEMICOLON             ';'
+6     16    RIGHTBRACE            '}'
+7     0     RIGHTBRACE            '}'
+8     0     KEYWORD               'var'
+8     8     IDENTIFIER            'x'
+8     14    OPERATOR              '='
+8     20    INTEGER               '4'
+8     22    INTEGER               '2'
+8     28    SEMICOLON             ';'
+9     0     KEYWORD               'var'
+9     8     IDENTIFIER            'y'
+9     14    OPERATOR              '='
+9     20    INTEGER               '3'
+9     22    DOT                   '.'
+9     24    INTEGER               '1'
+9     26    INTEGER               '4'
+9     32    SEMICOLON             ';'
+10    0     KEYWORD               'var'
+10    8     IDENTIFIER            'z'
+10    14    OPERATOR              '='
+10    20    STRING                '"hello"'
+10    32    SEMICOLON             ';'
+11    0     SINGLELINECOMMENT     '//     c o m m e n t     w i t h     s p a c e s'
+12    0     IDENTIFIER            'foo'
+12    8     OPENPARENTHESIS       '('
+12    14    INTEGER               '1'
+12    20    COMMA                 ','
+12    26    INTEGER               '2'
+12    32    COMMA                 ','
+12    38    INTEGER               '3'
+12    44    CLOSEPARENTHESIS      ')'
+12    50    SEMICOLON             ';'
+----------------------------------------------------------------------
+Total tokens: 49
+── END OF test_trash_spaced ────────────────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_trash_spaces_in_numbers.txt                                   ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+1 2 3
+1 000 000
+3 . 14
+1 . 5 e 2
+0 x 1 f
+0 b 1 0
+"h e l l o"
+0 . 5
+── PARSED (test/results/test_trash_spaces_in_numbers.out) ──────────────
+Tokens from file: test/test_trash_spaces_in_numbers.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     INTEGER               '1'
+1     2     INTEGER               '2'
+1     4     INTEGER               '3'
+2     0     INTEGER               '1'
+2     2     INTEGER               '000'
+2     6     INTEGER               '000'
+3     0     INTEGER               '3'
+3     2     DOT                   '.'
+3     4     INTEGER               '14'
+4     0     INTEGER               '1'
+4     2     DOT                   '.'
+4     4     INTEGER               '5'
+4     6     IDENTIFIER            'e'
+4     8     INTEGER               '2'
+5     0     INTEGER               '0'
+5     2     IDENTIFIER            'x'
+5     4     INTEGER               '1'
+5     6     IDENTIFIER            'f'
+6     0     INTEGER               '0'
+6     2     IDENTIFIER            'b'
+6     4     INTEGER               '1'
+6     6     INTEGER               '0'
+7     0     STRING                '"h e l l o"'
+8     0     INTEGER               '0'
+8     2     DOT                   '.'
+8     4     INTEGER               '5'
+----------------------------------------------------------------------
+Total tokens: 26
+── END OF test_trash_spaces_in_numbers ─────────────────────────────────
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║ test_trash_split.txt                                               ║
+╚══════════════════════════════════════════════════════════════════╝
+── SOURCE ──────────────────────────────────────────────────────────────
+fn
+main
+(
+)
+{
+if
+(
+x
+>
+0
+)
+{
+x
+=
+x
++
+1
+;
+}
+}
+var
+x
+=
+42
+;
+── PARSED (test/results/test_trash_split.out) ──────────────────────────
+Tokens from file: test/test_trash_split.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     KEYWORD               'fn'
+2     0     IDENTIFIER            'main'
+3     0     OPENPARENTHESIS       '('
+4     0     CLOSEPARENTHESIS      ')'
+5     0     LEFTBRACE             '{'
+6     0     KEYWORD               'if'
+7     0     OPENPARENTHESIS       '('
+8     0     IDENTIFIER            'x'
+9     0     OPERATOR              '>'
+10    0     INTEGER               '0'
+11    0     CLOSEPARENTHESIS      ')'
+12    0     LEFTBRACE             '{'
+13    0     IDENTIFIER            'x'
+14    0     OPERATOR              '='
+15    0     IDENTIFIER            'x'
+16    0     PLUS                  '+'
+17    0     INTEGER               '1'
+18    0     SEMICOLON             ';'
+19    0     RIGHTBRACE            '}'
+20    0     RIGHTBRACE            '}'
+21    0     KEYWORD               'var'
+22    0     IDENTIFIER            'x'
+23    0     OPERATOR              '='
+24    0     INTEGER               '42'
+25    0     SEMICOLON             ';'
+----------------------------------------------------------------------
+Total tokens: 25
+── END OF test_trash_split ─────────────────────────────────────────────
+
+========================================================================
+ END OF DUMP
+ Tests included:   16
+ Missing .out:     0
+ Output file:      test/results/all_debug.txt
+========================================================================

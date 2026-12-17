@@ -1,0 +1,14 @@
+import"a"import"b"import"c"
+    var   x=1;    var    y=2;    var    z=3;
+/*c*/if(/*c*/x/*c*/==/*c*/1/*c*/){x=2;}/*c*/
+if(x>0&&x<100||x==50&&x!=25){x++;}
+foo(bar(baz(qux(1,2,3),4,5),6),7);
+a=b=c=d=e=f=g=h=1;
+arr[0][1][2][3][4]=x;
+obj.a.b.c.d.e=f;
+x=-(-(-(-1)));
+!!!!!!!x;
+~~~~~~~x;
+/////comment
+/*//*//*//*/var x=1;
+5._5+1.2.3+0b12+5e2.5;

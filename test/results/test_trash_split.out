@@ -1,0 +1,31 @@
+Tokens from file: test/test_trash_split.txt
+
+LINE  COL   TYPE                  VALUE
+----------------------------------------------------------------------
+1     0     KEYWORD               'fn'
+2     0     IDENTIFIER            'main'
+3     0     OPENPARENTHESIS       '('
+4     0     CLOSEPARENTHESIS      ')'
+5     0     LEFTBRACE             '{'
+6     0     KEYWORD               'if'
+7     0     OPENPARENTHESIS       '('
+8     0     IDENTIFIER            'x'
+9     0     OPERATOR              '>'
+10    0     INTEGER               '0'
+11    0     CLOSEPARENTHESIS      ')'
+12    0     LEFTBRACE             '{'
+13    0     IDENTIFIER            'x'
+14    0     OPERATOR              '='
+15    0     IDENTIFIER            'x'
+16    0     PLUS                  '+'
+17    0     INTEGER               '1'
+18    0     SEMICOLON             ';'
+19    0     RIGHTBRACE            '}'
+20    0     RIGHTBRACE            '}'
+21    0     KEYWORD               'var'
+22    0     IDENTIFIER            'x'
+23    0     OPERATOR              '='
+24    0     INTEGER               '42'
+25    0     SEMICOLON             ';'
+----------------------------------------------------------------------
+Total tokens: 25

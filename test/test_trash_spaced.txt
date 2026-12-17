@@ -1,0 +1,12 @@
+fn          main          (       )
+{
+                if        (        x        >        0        )
+                {
+                                x        =        x        +        1        ;
+                }
+}
+var     x     =     4 2     ;
+var     y     =     3 . 1 4     ;
+var     z     =     "hello"     ;
+//     c o m m e n t     w i t h     s p a c e s
+foo     (     1     ,     2     ,     3     )     ;
